@@ -18,7 +18,7 @@ Instead of just raw timestamps, we use a learnable vector representation for tim
 Data is processed per User (`cc_num`). The model sees the entire available history of a user (up to 2048 recent transactions) in a single pass, enabling deep long-term dependency learning via Self-Attention.
 
 ### 3. Data-Efficient Training (Two-Stage)
-*   **Stage 1: Self-Supervised Pre-training (SSL)**: The model learns to reconstruct masked transaction details (like Merchant or Amount) without needing fraud labels. This teaches it the "grammar" of normal spending.
+*   **Stage 1: Self-Supervised Pre-training (SSL)**: The model learns to reconstruct masked transaction details (like Merchant or Amount) without needing fraud labels. This teaches it the "grammar" of normal spending. The stage employs encoder-only (bidirectional view) with 'masking transaction' step for learning **customer-specfic** behaviour (will be updated if there is a way to **system-centric** learning (I am testing some methods hehe!!!)).
 *   **Stage 2: Supervised Fine-Tuning (SFT)**: The pre-trained encoder is utilized to detect fraud, trained with **Focal Loss** to handle the <1% fraud rate.
 
 ## Setup & Usage
